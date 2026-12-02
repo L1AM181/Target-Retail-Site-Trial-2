@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>TARGET: Goods for your everyday lifestyle</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" 
+    content="width=device-width, 
+    initial-scale=1.0">
+    <meta name="description" 
+    content="Thoughtfully curated goods for everyday needs.">
+    <link rel="stylesheet" href="shop.css">
+</head>
+
+<body>
+
+<!--index.html is index.html
+    shop.html is target.html
+    styles.css is shop.css -->
+
+<header class="site-header">
+    <div class="container nav">
+
+<a href="index.html" class="logo">
+    <img src="Target_logo.png" alt="Target logo">
+    <span>TARGET</span>
+</a>
+
+        <button class="nav-toggle" aria-label="Toggle Menu">☰</button>
+        <nav class="nav-links">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="TARGET.html">Shop</a>
+            <a href="#about">Get to know us</a>
+        </nav>
+        <button class="cart-btn" data-cart-open aria-label="Open Cart">
+            Cart <span class="badge" data-cart-count>0</span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <p class="eyebrow">WIDELY CURATED GOODS</p>
+                <h1>Everything you need, a tap away</h1>
+                <p class="lead">Carefully assorted sets of quality and affordable electronics, homeware, clothing and toys for your kids.</p>
+                <div class="hero-actions">
+                    <a href="TARGET.html" class="btn">Shop now</a>
+                    <a href="#featured" class="btn btn-ghost">What's Booming</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="Target-3.jpg" alt="Target store, Charlotte, North Carolina">
+            </div>
+        </div>
+    </section>
+
+    <section class="perks">
+        <div class="container perks-grid">
+            <div><strong>Free Shipping</strong><span> on orders over $200</span>
+            </div>
+             <div><strong>30-day Money-back Policy</strong><span> no questions Asked</span>
+            </div>
+             <div><strong>Trustworthy</strong><span> legally sourced</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="featured">
+        <div class="container">
+            <div class="section-head">
+                <h2> Bestsellers</h2>
+                <a href="TARGET.html" class="link"> View all -></a>
+            </div>
+            <div class="grid" id="featured-grid">
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-head">
+            
+
+<!-- ============ ORDER STEPS SECTION ============ -->
+<!-- Paste this whole block inside <main> in index.html, where you want it -->
+
+<style>
+  .order-steps {
+    --accent: #cc0000;
+    --ink: #1f1f1f;
+    --muted: #6b6b6b;
+    --line: #dcdcdc;
+    --bg: #ffffff;
+    --panel: #f6f4f2;
+    padding: 64px 20px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .order-steps .os-wrap { max-width: 980px; margin: 0 auto; }
+  .order-steps h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 8px; line-height: 1.15; }
+  .order-steps .os-sub { color: var(--muted); margin: 0 0 40px; max-width: 52ch; line-height: 1.5; }
+
+  /* Track */
+  .os-track { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; position: relative; }
+  .os-step { flex: 1; position: relative; text-align: center; }
+  .os-step::before { /* connector line */
+    content: ""; position: absolute; top: 22px; left: -50%; width: 100%; height: 3px;
+    background: var(--line); z-index: 0; transition: background .3s;
+  }
+  .os-step:first-child::before { display: none; }
+  .os-step.done::before, .os-step.active::before { background: var(--accent); }
+
+  .os-btn {
+    all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+    gap: 10px; width: 100%; position: relative; z-index: 1; padding-bottom: 8px;
+  }
+  .os-btn:focus-visible .os-dot { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .os-dot {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg); border: 3px solid var(--line); font-weight: 700; color: var(--muted);
+    transition: background .3s, border-color .3s, color .3s, transform .2s;
+  }
+  .os-step.done .os-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .os-step.active .os-dot { border-color: var(--accent); color: var(--accent); transform: scale(1.12); }
+  .os-step.done.active .os-dot { color: #fff; }
+  .os-label { font-weight: 600; font-size: .95rem; padding: 0 6px; }
+  .os-step:not(.active):not(.done) .os-label { color: var(--muted); }
+
+  /* Detail panel */
+  .os-panel {
+    margin-top: 32px; padding: 28px; background: var(--panel); border-radius: 10px;
+    border-left: 5px solid var(--accent); min-height: 150px;
+  }
+  .os-panel h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .os-panel p { margin: 0 0 16px; line-height: 1.6; color: #3a3a3a; max-width: 60ch; }
+  .os-panel .os-time { font-size: .9rem; color: var(--muted); }
+
+  .os-nav { display: flex; gap: 12px; margin-top: 20px; }
+  .os-nav button {
+    cursor: pointer; font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 6px;
+    border: 2px solid var(--accent); background: var(--accent); color: #fff;
+  }
+  .os-nav button.ghost { background: transparent; color: var(--accent); }
+  .os-nav button:disabled { opacity: .35; cursor: not-allowed; }
+  .os-nav button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* Mobile: stack vertically */
+  @media (max-width: 640px) {
+    .order-steps { padding: 44px 16px; }
+    .os-track { flex-direction: column; }
+    .os-step { text-align: left; padding-bottom: 6px; }
+    .os-step::before { top: -50%; left: 21px; width: 3px; height: 100%; }
+    .os-btn { flex-direction: row; gap: 14px; }
+    .os-label { padding: 0; font-size: 1rem; }
+    .os-panel { padding: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .order-steps * { transition: none !important; }
+  }
+</style>
+
+<section class="order-steps" id="how-ordering-works" aria-labelledby="os-title">
+  <div class="os-wrap">
+    <h2 id="os-title">From your cart to your door</h2>
+    <p class="os-sub">Four steps, and you can follow each one. Tap a step to see what happens.</p>
+
+    <ol class="os-track" id="osTrack">
+      <li class="os-step"><button class="os-btn" type="button"><span class="os-dot">1</span><span class="os-label">Place your order</span></button></li>
+      <li class="os-step"><button class="os-btn" type="button"><span class="os-dot">2</span><span class="os-label">Confirm delivery address</span></button></li>
+      <li class="os-step"><button class="os-btn" type="button"><span class="os-dot">3</span><span class="os-label">On its way</span></button></li>
+      <li class="os-step"><button class="os-btn" type="button"><span class="os-dot">4</span><span class="os-label">Product delivered</span></button></li>
+    </ol>
+
+    <div class="os-panel" id="osPanel" aria-live="polite">
+      <h3 id="osTitle"></h3>
+      <p id="osText"></p>
+      <span class="os-time" id="osTime"></span>
+      <div class="os-nav">
+        <button type="button" class="ghost" id="osPrev">Back</button>
+        <button type="button" id="osNext">Next step</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var steps = [
+      { title: "Place your order",
+        text: "Add items to your cart, review the total, and pay. You'll get an order confirmation by email right away.",
+        time: "Takes about 2 minutes" },
+      { title: "Confirm delivery address",
+        text: "Check that your street, unit number, and phone number are correct. You can edit them until your order is packed.",
+        time: "Takes about 1 minute" },
+      { title: "On its way",
+        text: "Your order is packed and handed to the carrier. Use your tracking link to see where it is.",
+        time: "Usually 2 to 5 days" },
+      { title: "Product delivered",
+        text: "Your package arrives at your door. If something is wrong, you have 30 days to return it for a refund.",
+        time: "You'll get a delivery notice" }
+    ];
+
+    var items = document.querySelectorAll("#osTrack .os-step");
+    var prev = document.getElementById("osPrev");
+    var next = document.getElementById("osNext");
+    var current = 0;
+
+    function render() {
+      items.forEach(function (li, i) {
+        li.classList.toggle("done", i < current);
+        li.classList.toggle("active", i === current);
+        li.querySelector("button").setAttribute("aria-current", i === current ? "step" : "false");
+      });
+      document.getElementById("osTitle").textContent = steps[current].title;
+      document.getElementById("osText").textContent = steps[current].text;
+      document.getElementById("osTime").textContent = steps[current].time;
+      prev.disabled = current === 0;
+      next.disabled = current === steps.length - 1;
+    }
+
+    items.forEach(function (li, i) {
+      li.querySelector("button").addEventListener("click", function () { current = i; render(); });
+    });
+    prev.addEventListener("click", function () { if (current > 0) { current--; render(); } });
+    next.addEventListener("click", function () { if (current < steps.length - 1) { current++; render(); } });
+
+    render();
+  })();
+</script>
+<!-- ============ END ORDER STEPS SECTION ============ -->
+
+
+
+    </section>
+
+    <section class="section" id="about">
+        <div class="container about">
+            <h2>About Us</h2>
+            <p>TARGET started with a single man and a lingering dream
+                in a small workshop. With just one idea, everyday things
+                should be easily accessed and must do so in fine quality. 
+                We work with independent creators and craftsmen to bring
+                 you the very best in appliance, kitchenwear, childcare, 
+                 everyday living and electronics
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; <span id="year"></span> TARGET. All rights reserved.</p>
+    </div>
+</footer>
+
+<!--Step 7: the cart drawer goes here-->
+<!-- Cart drawer -->
+<div class="overlay" data-cart-close></div>
+
+<aside
+    class="cart"
+    id="cart"
+    aria-hidden="true"
+    aria-label="Shopping cart"
+>
+    <div class="cart-head">
+        <h2>Your cart</h2>
+
+        <button
+            class="icon-btn"
+            data-cart-close
+            aria-label="Close cart"
+        >
+            ✕
+        </button>
+    </div>
+
+    <ul class="cart-items" id="cart-items"></ul>
+
+    <div class="cart-foot">
+        <div class="cart-total">
+            <span>Total</span>
+            <strong id="cart-total">$0.00</strong>
+        </div>
+
+        <button class="btn btn-block" data-checkout>
+            Checkout
+        </button>
+    </div>
+</aside>
+<!--Step 5: the script tags go here-->
+<script src="products.js"></script>
+<script src="home.js"></script>
+<script src="cart.js"></script>
+
+</body>
+</html>
